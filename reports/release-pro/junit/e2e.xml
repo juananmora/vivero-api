@@ -1,0 +1,16 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="1.411902">
+<testsuite name="e2e/release/release-dev.spec.js" timestamp="2026-12-17T17:52:17.562Z" hostname="" tests="6" failures="0" skipped="0" time="1.038" errors="0">
+<testcase name="AC-01 · la página carga con su cabecera y título" classname="e2e/release/release-dev.spec.js" time="0.151">
+</testcase>
+<testcase name="AC-02 · el catálogo se carga desde el backend" classname="e2e/release/release-dev.spec.js" time="0.091">
+</testcase>
+<testcase name="AC-03 · la versión mostrada es la del manifiesto" classname="e2e/release/release-dev.spec.js" time="0.08">
+</testcase>
+<testcase name="AC-04 · precios en euros y etiquetas de luz y riego" classname="e2e/release/release-dev.spec.js" time="0.078">
+</testcase>
+<testcase name="AC-05 · fallo controlado si el backend no responde" classname="e2e/release/release-dev.spec.js" time="0.058">
+</testcase>
+<testcase name="AC-06 · sin errores de consola, excepciones ni respuestas 4xx/5xx" classname="e2e/release/release-dev.spec.js" time="0.58">
+</testcase>
+</testsuite>
+</testsuites>
