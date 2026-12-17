@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="0.285161">
+<testsuite name="e2e/release/catalog.spec.cjs" timestamp="2026-12-17T19:58:15.296Z" hostname="" tests="1" failures="0" skipped="0" time="0.079" errors="0">
+<testcase name="loads the catalogue data and displays the released component versions" classname="e2e/release/catalog.spec.cjs" time="0.079">
+</testcase>
+</testsuite>
+</testsuites>
