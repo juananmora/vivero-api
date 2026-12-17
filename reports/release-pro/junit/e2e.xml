@@ -1,0 +1,12 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="0.44473999999999997">
+<testsuite name="catalog.spec.js" timestamp="2026-12-17T17:08:25.624Z" hostname="" tests="4" failures="0" skipped="0" time="0.17" errors="0">
+<testcase name="la página carga y muestra la cabecera del catálogo" classname="catalog.spec.js" time="0.058">
+</testcase>
+<testcase name="los datos llegan del backend: las plantas de la API se pintan en la página" classname="catalog.spec.js" time="0.044">
+</testcase>
+<testcase name="la versión mostrada en el pie es la del manifiesto de la release" classname="catalog.spec.js" time="0.035">
+</testcase>
+<testcase name="filtros y formularios: no aplica, el catálogo no tiene ninguno en esta versión" classname="catalog.spec.js" time="0.033">
+</testcase>
+</testsuite>
+</testsuites>
