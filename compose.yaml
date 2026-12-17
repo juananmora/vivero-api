@@ -1,0 +1,5 @@
+# How this component runs in an environment (the ephemeral ones included).
+services:
+  vivero-api:
+    build: .
+    ports: ['3000:3000']

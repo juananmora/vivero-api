@@ -10,6 +10,7 @@ REST API of the Vivero plant catalogue. Node 22, no dependencies.
 ## Layout
 
 - Code in `src/`, tests in `test/*.test.js`.
+- `compose.yaml`: how the component runs in an environment (`APP_VERSION`, `APP_ENV`).
 - `scripts/deploy.sh <env>` and `scripts/smoke-test.sh <env>`: what the deployment pipelines run.
 
 ## How changes are made (OpenSpec)
