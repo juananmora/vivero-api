@@ -9,7 +9,7 @@ if (!API_URL) throw new Error('API_URL es obligatorio (versión del API)');
 
 const EXPECTED_WEB = 'v1.1.0';
 const EXPECTED_API = 'v1.0.1';
-const SHOTS = join(process.cwd(), 'reports/release-dev/e2e');
+const SHOTS = join(process.cwd(), process.env.E2E_REPORT_DIR ?? 'reports/release-pre', 'e2e');
 mkdirSync(SHOTS, { recursive: true });
 const shot = (page, name) => page.screenshot({ path: join(SHOTS, name), fullPage: true });
 
@@ -50,13 +50,14 @@ test('AC-02 · el catálogo se carga desde el backend', async ({ page, request }
 });
 
 test('AC-03 · la versión mostrada es la del manifiesto', async ({ page, request }) => {
-  await page.goto(BASE_URL);
-  await expect(page.locator('#status')).toHaveText(/plantas$/);
-  await expect(page.locator('#version')).toHaveText(`vivero-web ${EXPECTED_WEB} · dev`);
-
   const version = await request.get(`${API_URL}/version`);
   expect(version.status()).toBe(200);
-  expect(await version.json()).toMatchObject({ version: EXPECTED_API });
+  const apiInfo = await version.json();
+  expect(apiInfo).toMatchObject({ version: EXPECTED_API });
+
+  await page.goto(BASE_URL);
+  await expect(page.locator('#status')).toHaveText(/plantas$/);
+  await expect(page.locator('#version')).toHaveText(`vivero-web ${EXPECTED_WEB} · ${apiInfo.environment}`);
   await shot(page, 'ac-03.png');
 });
 
