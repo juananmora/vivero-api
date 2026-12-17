@@ -10,6 +10,7 @@ test('loads the catalogue data and displays the released component versions', as
   const baseURL = requiredEnv('BASE_URL');
   const expectedApiVersion = requiredEnv('EXPECTED_API_VERSION');
   const expectedWebVersion = requiredEnv('EXPECTED_WEB_VERSION');
+  const expectedEnvironment = requiredEnv('EXPECTED_ENVIRONMENT');
   const apiPort = requiredEnv('API_PORT');
 
   const catalogueResponse = page.waitForResponse((response) =>
@@ -30,12 +31,14 @@ test('loads the catalogue data and displays the released component versions', as
     await expect(page.getByRole('heading', { name: plant.name, level: 2 })).toBeVisible();
   }
 
-  await expect(page.locator('#version')).toHaveText(new RegExp(`vivero-web ${expectedWebVersion} · dev`));
+  await expect(page.locator('#version')).toHaveText(
+    `vivero-web ${expectedWebVersion} · ${expectedEnvironment}`
+  );
 
   const apiVersionUrl = new URL('/version', baseURL);
   apiVersionUrl.port = apiPort;
   const apiVersionResponse = await page.request.get(apiVersionUrl.toString());
   expect(apiVersionResponse.ok()).toBe(true);
   const apiVersion = await apiVersionResponse.json();
-  expect(apiVersion).toMatchObject({ version: expectedApiVersion, environment: 'dev' });
+  expect(apiVersion).toMatchObject({ version: expectedApiVersion, environment: expectedEnvironment });
 });
