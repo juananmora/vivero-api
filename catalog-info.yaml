@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: vivero-api
+  title: Vivero API
+  description: API REST del catálogo de plantas
+  tags: [nodejs, rest]
+spec:
+  type: service
+  lifecycle: production
+  owner: vivero-team
+  system: vivero
