@@ -1,0 +1,6 @@
+schema: spec-driven
+context: |
+  vivero-api is one component of Vivero, a demo plant catalogue. Node 22, no runtime
+  dependencies, tests with node:test. See CLAUDE.md for the commands.
+history:
+  decisions: []

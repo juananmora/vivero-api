@@ -1,3 +1,4 @@
 node_modules/
-reports/
+reports/*.xml
+reports/lcov.info
 dist/
