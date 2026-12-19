@@ -19,6 +19,42 @@ jobs:
         with:
           name: test-reports
           path: reports/
+  quality:
+    # SonarCloud: quality gate, issues and the coverage of the unit tests.
+    name: Quality (SonarCloud)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-reports
+          path: reports/
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  dependencies:
+    # Snyk: vulnerable dependencies. Its JSON report stays as the snyk-report artifact,
+    # which the factory's Seguridad Snyk stage reads.
+    name: Security (Snyk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Snyk test
+        run: npx --yes snyk@latest test --all-projects --severity-threshold=high --json-file-output=snyk.json
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snyk-report
+          path: snyk.json
+          if-no-files-found: ignore
   security:
     name: Security analysis (CodeQL)
     runs-on: ubuntu-latest
