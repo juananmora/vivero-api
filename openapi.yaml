@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Vivero API
+  description: The plant catalogue of Vivero. Read only.
+  version: '1'
+paths:
+  /api/plants:
+    get:
+      summary: List the plants
+      responses:
+        '200':
+          description: Every plant of the catalogue
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plants:
+                    type: array
+                    items: { $ref: '#/components/schemas/Plant' }
+  /api/plants/{id}:
+    get:
+      summary: One plant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[a-z0-9-]+$' }
+      responses:
+        '200':
+          description: The plant
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Plant' }
+        '404':
+          description: No plant has that id
+  /health:
+    get:
+      summary: Whether it is up
+      responses:
+        '200': { description: It is up }
+  /version:
+    get:
+      summary: The version running and its environment
+      responses:
+        '200': { description: Version and environment }
+components:
+  schemas:
+    Plant:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        species: { type: string }
+        light: { type: string, enum: [sol, semisombra, sombra] }
+        watering: { type: string, enum: [bajo, medio, alto] }
+        price: { type: number }

@@ -10,3 +10,20 @@ spec:
   lifecycle: production
   owner: vivero-team
   system: vivero
+  providesApis:
+    - vivero-plants
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: vivero-plants
+  title: Vivero plants API
+  description: The plant catalogue, over HTTP
+  tags: [rest]
+spec:
+  type: openapi
+  lifecycle: production
+  owner: vivero-team
+  system: vivero
+  definition:
+    $text: ./openapi.yaml
