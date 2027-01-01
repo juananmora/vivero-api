@@ -2,6 +2,9 @@ name: CI
 on:
   pull_request:
     branches: [main]
+  # Also what is merged, so that SonarCloud and GitHub security show main.
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
